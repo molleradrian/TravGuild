@@ -24,7 +24,23 @@ const mimeTypes = {
 };
 
 const server = http.createServer((req, res) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', '*');
+  res.setHeader('Access-Control-Allow-Private-Network', 'true');
+  res.setHeader('Content-Security-Policy', 'frame-ancestors *');
+  res.setHeader('X-Frame-Options', 'ALLOWALL');
+
+  if (req.method === 'OPTIONS') {
+    res.writeHead(204);
+    return res.end();
+  }
+
   let reqPath = decodeURI(req.url.split('?')[0]);
+  if (reqPath === '/api/health' || reqPath === '/health') {
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    return res.end(JSON.stringify({ status: 'ok', service: 'TravGuild', port }));
+  }
   let filePath = path.join(distDir, reqPath === '/' ? 'index.html' : reqPath);
 
   fs.stat(filePath, (err, stats) => {

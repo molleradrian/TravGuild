@@ -18,7 +18,7 @@ type Tab = 'relay' | 'codex' | 'media' | 'telemetry' | 'comms' | 'arsenal';
   standalone: true,
   imports: [CommonModule, RelayComponent, CodexComponent, MediaFlowComponent, TelemetryComponent, CommsComponent, ArsenalComponent],
   template: `
-    <div class="min-h-screen bg-[url('https://cdn.pixabay.com/photo/2023/10/26/17/57/geometric-8343360_1280.jpg')] bg-cover bg-fixed bg-center">
+    <div class="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950">
       <!-- Dark overlay to make text readable -->
       <div class="min-h-screen bg-black/90 backdrop-blur-sm flex flex-col">
         

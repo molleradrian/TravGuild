@@ -39,7 +39,7 @@ import { GoogleGenAI, Type } from "@google/genai";
           <div class="relative overflow-hidden glass-panel rounded-lg border border-gray-800 transition-all hover:border-gray-700">
             <!-- Background Matrix Effect for Locked -->
             @if (entry.isLocked) {
-              <div class="absolute inset-0 bg-[url('https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbXN5aG55aG55aG55aG55aG55aG55aG55aG55aG55aG55aG55aSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/LfpjDCLnTeMx2/giphy.gif')] opacity-[0.03] pointer-events-none mix-blend-screen bg-cover"></div>
+              <div aria-hidden="true" class="absolute inset-0 opacity-[0.03] pointer-events-none mix-blend-screen" style="background-image: radial-gradient(rgba(0, 212, 255, 0.6) 1px, transparent 1px); background-size: 4px 4px;"></div>
             }
 
             <div class="relative p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
